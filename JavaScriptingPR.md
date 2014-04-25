@@ -42,6 +42,17 @@ private void doThis(String parm) {  // implement your own methods
 }
 ```
 
-## Sharing data
+## Behind the Scenes
+
+Your code gets converted into something that can be run in the following way:
+* All your code gets wrapped into a class definition with a different class-name each time the code gets re-compiled
+* All import statements will get moved before out of the class. 
+* The class which is used to wrap your code inherits from the predefined class JavaScripting from which it will inherit instance and class fields
+* The resulting code is compiled with the GATE Eclipse compiler 
+* The freshly compiled class is loaded and a new instance is created
+* The instance is stored with the JavaScriptingPR, fields in the instance are set from the JavaScriptingPR and whenever the JavaScriptingPR execute() method is called, that call is passed on to the execute() method of the instance.
 
 ## Multithreading support
+
+If the JavaScripting
+
