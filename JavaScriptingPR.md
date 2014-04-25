@@ -34,6 +34,9 @@ public void execute() {   // implement this method to do something for each exec
 public void initPr() {   // implement this method to do per-PR initialization
 }
 
+public void cleanupPr() { // do per PR cleanup
+}
+
 @Override
 public void initAll() { // implement this method to do global initialization
 }
