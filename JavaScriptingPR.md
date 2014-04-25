@@ -54,5 +54,5 @@ Your code gets converted into something that can be run in the following way:
 
 ## Multithreading support
 
-If the JavaScripting
+TBD
 
