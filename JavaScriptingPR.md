@@ -46,6 +46,28 @@ private void doThis(String parm) {  // implement your own methods
 }
 ```
 
+The following automatically invoked methods can be overriden in your program (the default implementations do nothing):
+
+* `void execute()` Gets invoked when the PR is run from the controller. If the controller is a corpus controller, then the variable `doc` will reference the document for which this method is run.
+* `void init()` Gets invoked once for each script and each custom-duplication copy of the script. It is only called before the first document is processed and if a document is processed. This is not actually done when the PRs init() method is invoked, so that the run-time parameters can be checked and processed, which should be done before executing for the first document.
+* `void initPr()` Gets invoked once for all duplicated copies of a script, before the first document is processed, but only if there is at least one document to process.
+* `void cleanup()` Gets invoked at cleanup time, for each duplicated copy of the PR
+* `void cleanupPr()` Gets invoked at cleanup time, once for all duplicated copies of the PR.
+* `void controllerStarted()` Gets invoked whenever the controller invokes the `controllerExecutionStarted` method of a `ControllerAwarePR`
+* `void controllerFinished()` Gets invoked whenever the controller invokes the `controllerExecutionFinished` method of a `ControllerAwarePR`
+* `void controllerAborted(Throwable th)` Gets invoked whenever the controller invokes the `controllerExecutionFinished` method of a `ControllerAwarePR`
+
+The following variables are predefined:
+* `doc` (Document): the document processed (available inside execute)
+* `controller` (Controller): the controller running the script
+* `corpus` (Corpus): the corpus on which the script is run, if it is run by a corpus controller
+* `inputAS` (AnnotationSet): the input annotation set corresponing to the `inputAS` parameter given, if there is a document
+* `outputAS` (AnnotationSet): the output annotation set corresponing to the `outputAS` parameter given, if there is a document
+* `inputASName` (String): the name of the input annotation set
+* `outputASName` (String): the name of the output annotation set
+* `parms` (FeatureMap): the value of the `scriptParams` parameter
+* `resource1`, `resource2`, `resource3` (Resource): the value of the three Resource script parameters
+
 ## Behind the Scenes
 
 Your code gets converted into something that can be run in the following way:
