@@ -10,10 +10,11 @@ This PR allows you to easily write and re-compile Java code from within GATE and
 
 ## Runtime Parameters
 
-* **inputAS**: the name of the input annotation set this PR should process. This will make the variables "inputASName" (String) and "inputAS" (AnnotationSet) available within the program. (TODO: defaults, what if not run on a document)
-* **outputAS**: the name of the output annotation set this PR should process. This will make the variables "outputASName" (String) and "ouputAS" (AnnotatioNSet) available within the program. 
-* **resource1** to **resource3**: three runtime parameters which allow to pass arbitrary GATE resources to the program (processing resources, language resources ...)
-* **scriptParams**: a feature map for passing arbitrary parameters. (TODO: which value types usable from the GUI?)
+* `inputAS`: the name of the input annotation set this PR should process. This will make the variables "inputASName" (String) and "inputAS" (AnnotationSet) available within the program. 
+* `outputAS`: the name of the output annotation set this PR should process. This will make the variables "outputASName" (String) and "ouputAS" (AnnotatioNSet) available within the program. 
+* `resource1` to `resource3`: three runtime parameters which allow to pass arbitrary GATE resources to the program (processing resources, language resources ...)
+* `scriptParams`: a feature map for passing arbitrary parameters. 
+* `libDirUrl` (optional, URL): if this is the URL of some directory, then the content of that directory is added to the Gate classpath before the program is compiled or run. 
 
 ## Coding
 
