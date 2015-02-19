@@ -67,6 +67,9 @@ The following variables are predefined:
 * `outputASName` (String): the name of the output annotation set
 * `parms` (FeatureMap): the value of the `scriptParams` parameter
 * `resource1`, `resource2`, `resource3` (Resource): the value of the three Resource script parameters
+* `logger` (log4j Logger): a logger instance initialized for the script class
+* `globalsForPr` (Concurrent<String,Object>): a concurrent map object which is shared between all custom duplications of the Script.
+
 
 ## Behind the Scenes
 
@@ -80,5 +83,5 @@ Your code gets converted into something that can be run in the following way:
 
 ## Multithreading support
 
-TBD
+If the Java Scripting PR gets duplicated, a new instance of the compiled scripting class is created for each duplication. However, the concurrent map which is accessible as `globalsForPr` is shared between all the instances of the compiled script. 
 
